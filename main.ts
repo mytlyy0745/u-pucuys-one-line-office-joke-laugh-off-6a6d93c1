@@ -29,7 +29,7 @@ mkdirSync(outDir, { recursive: true });
 writeFileSync(outPath, bytes);
 const written = readFileSync(outPath);
 if (!written.equals(bytes)) {
-  console.error('output mismatch: bytes written differ from entry.txt');
+  console.error('output mismatch: expected ' + bytes.length + ' bytes, got ' + written.length + ' bytes at ' + outPath);
   process.exit(1);
 }
 console.log('ok: wrote ' + written.length + ' bytes to ' + outPath);
